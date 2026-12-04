@@ -23,12 +23,12 @@ jobs:
         run: |
           godot --headless --import --path .
 
-      - name: Criar pasta de build
+      - name: Exportar o APK
         run: |
-          mkdir -p build
+          godot --headless --export-release "Android" ./LIFE-DUTY-JH.apk
 
-      - name: Guardar ficheiros como Artifact
+      - name: Guardar o APK como Artefacto
         uses: actions/upload-artifact@v4
         with:
-          name: LIFE-DUTY-JH-PROJECT
-          path: .
+          name: LIFE-DUTY-JH-APK
+          path: LIFE-DUTY-JH.apk
