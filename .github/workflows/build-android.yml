@@ -19,17 +19,16 @@ jobs:
           sudo mv Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
           sudo chmod +x /usr/local/bin/godot
 
-      - name: 🚨 PASSO MUITO IMPORTANTE — IMPORTAR TODOS OS RECURSOS PRIMEIRO!
+      - name: Importar todos os recursos
         run: |
           godot --headless --import --path .
 
-      - name: Preparar exportação
+      - name: Criar pasta de build
         run: |
           mkdir -p build
-          echo "Recursos importados com sucesso!"
 
       - name: Guardar ficheiros como Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIFE-DUTY-JH-BUILD
-          path: build
+          name: LIFE-DUTY-JH-PROJECT
+          path: .
