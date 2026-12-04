@@ -1,0 +1,17 @@
+name: Validate LIFE DUTY JH
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Godot
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -O godot.zip
+          unzip -q godot.zip -d godot
+          chmod +x godot/Godot_v4.3-stable_linux.x86_64
+      - name: Validate project
+        run: godot/Godot_v4.3-stable_linux.x86_64 --headless --path . --editor --quit

@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/camera_system.gd" id="1"]
+
+[node name="MainWorld" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = BoxMesh.new()
+mesh.size = Vector3(120, 1, 120)
+material_override = StandardMaterial3D.new()
+material_override.albedo_color = Color(0.32, 0.48, 0.28)
+
+[node name="GroundCollider" type="StaticBody3D" parent="."]
+[node name="GroundShape" type="CollisionShape3D" parent="GroundCollider"]
+shape = BoxShape3D.new()
+shape.size = Vector3(120, 1, 120)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = preload("res://scripts/character/player_controller.gd")
+position = Vector3(0, 2, 0)
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="Player"]
+mesh = CapsuleMesh.new()
+mesh.radius = 0.42
+mesh.height = 1.75
+material_override = StandardMaterial3D.new()
+material_override.albedo_color = Color(0.75, 0.5, 0.4)
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="Player"]
+shape = CapsuleShape3D.new()
+shape.radius = 0.42
+shape.height = 1.75
+
+[node name="CameraSystem" type="Node3D" parent="."]
+script = ExtResource("1")
+player = NodePath("Player")
+
+[node name="Camera" type="Camera3D" parent="CameraSystem"]
+fov = 70.0

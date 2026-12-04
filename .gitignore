@@ -1,0 +1,6 @@
+/.godot/
+/.export/
+/android/build/
+/android/.gradle/
+*.tmp
+*.log

@@ -1,0 +1,62 @@
+config_version=5
+
+[application]
+config/name="LIFE DUTY JH"
+config/features=PackedStringArray("4.3")
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/world/main_world.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=2
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+
+[physics]
+common/enable_pause_aware_picking=true
+3d/default_gravity=9.8
+3d/default_gravity_vector=Vector3(0, -1, 0)
+
+[rendering]
+renderer/rendering_method="compatibility"
+renderer/rendering_method.mobile="compatibility"
+environment/default_clear_color=Color(0.48, 0.68, 0.92, 1)
+
+[input]
+move_forward={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":87,"keycode":87,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+move_backward={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":83,"keycode":83,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+move_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":65,"keycode":65,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+move_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":68,"keycode":68,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+jump={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":32,"keycode":32,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+sprint={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":16,"keycode":16,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+crouch={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":17,"keycode":17,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+interact={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69,"keycode":69,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
+toggle_camera={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":86,"keycode":86,"unicode":0,"pressed":false,"echo":false,"script":null)]
+}
