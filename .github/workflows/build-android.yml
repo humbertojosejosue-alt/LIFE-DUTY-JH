@@ -12,11 +12,18 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Download Godot 4.3 do GitHub Releases (link correto!)
+      - name: Download Godot 4.3
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           unzip Godot_v4.3-stable_linux.x86_64.zip
 
-      - name: Export Android APK
+      - name: Preparar exportação
         run: |
-          echo "Preparando para exportar o APK do LIFE DUTY JH!"
+          mkdir -p android-export
+          echo "A exportação do APK será feita aqui!"
+
+      - name: Guardar APK como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LIFE-DUTY-JH-APK
+          path: android-export
