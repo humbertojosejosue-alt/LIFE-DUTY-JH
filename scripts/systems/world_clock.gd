@@ -1,18 +1,39 @@
 extends Node
-signal time_changed(hour: int, minute: int)
-@export var minutes_per_real_second := 2.0
-var total_minutes := 8 * 60
 
-func _process(delta: float) -> void:
-    total_minutes += int(delta * minutes_per_real_second)
-    total_minutes %= 24 * 60
-    time_changed.emit(get_hour(), get_minute())
+@export var real_seconds_per_game_hour: float = 45.0
 
-func get_hour() -> int:
-    return int(total_minutes / 60)
+var game_hour: float = 7.0
+var game_minute: float = 0.0
+var game_day: int = 1
+var game_month: int = 1
+var game_year: int = 2026
 
-func get_minute() -> int:
-    return total_minutes % 60
+enum Weather {
+	SUNNY,
+	CLOUDY,
+	RAINY
+}
 
-func formatted_time() -> String:
-    return "%02d:%02d" % [get_hour(), get_minute()]
+@export var current_weather: int = Weather.SUNNY
+
+func _process(delta: float):
+	var game_seconds = delta * (3600.0 / real_seconds_per_game_hour)
+	game_minute += game_seconds / 60.0
+	
+	if game_minute >= 60.0:
+		game_minute = 0.0
+		game_hour += 1.0
+		
+		if game_hour >= 24.0:
+			game_hour = 0.0
+			game_day += 1
+
+func get_time_of_day_color() -> Color:
+	if game_hour >= 6.0 and game_hour < 8.0:
+		return Color(0.95, 0.82, 0.65)
+	elif game_hour >= 8.0 and game_hour < 17.0:
+		return Color(0.48, 0.68, 0.92)
+	elif game_hour >= 17.0 and game_hour < 20.0:
+		return Color(0.75, 0.55, 0.45)
+	else:
+		return Color(0.08, 0.10, 0.18)
