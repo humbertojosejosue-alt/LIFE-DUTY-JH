@@ -12,7 +12,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Download Godot 4.3 E OS TEMPLATES DE EXPORTAÇÃO!
+      - name: Download Godot 4.3 e Templates
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
@@ -21,19 +21,21 @@ jobs:
           sudo mv Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
           sudo chmod +x /usr/local/bin/godot
           
-          # 🚨 INSTALAR OS TEMPLATES NO CAMINHO CORRETO!
-          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
-          unzip Godot_v4.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.3.stable
+          # 🚨 CAMINHO EXATO OBRIGATÓRIO!
+          export TEMPLATE_PATH="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$TEMPLATE_PATH"
+          unzip Godot_v4.3-stable_export_templates.tpz -d "$TEMPLATE_PATH"
+          ls -la "$TEMPLATE_PATH"
 
-      - name: Importar todos os recursos
+      - name: Importar recursos
         run: |
           godot --headless --import --path .
 
-      - name: Exportar o APK
+      - name: Exportar APK
         run: |
           godot --headless --export-release "Android" ./LIFE-DUTY-JH.apk
 
-      - name: Guardar o APK como Artefacto
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: LIFE-DUTY-JH-APK
