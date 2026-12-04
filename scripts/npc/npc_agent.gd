@@ -1,46 +1,42 @@
 extends CharacterBody3D
-## NPC simples com rotina e estado; agentes distantes deverão ser simulados de forma leve.
-@export var character_name := "Morador"
-@export var walk_speed := 1.5
-var home_position := Vector3.ZERO
-var destination := Vector3.ZERO
-var mood := "calmo"
-var routine_timer := 0.0
 
-func _ready() -> void:
-    home_position = global_position
-    destination = home_position + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
-    _build_visual()
+enum NpcState {
+	SLEEPING,
+	EATING,
+	WALKING,
+	WORKING,
+	IDLE
+}
 
-func _physics_process(delta: float) -> void:
-    routine_timer += delta
-    var direction := destination - global_position
-    direction.y = 0
-    if direction.length() < 0.5 or routine_timer > 8.0:
-        destination = home_position + Vector3(randf_range(-8, 8), 0, randf_range(-8, 8))
-        routine_timer = 0.0
-    else:
-        velocity.x = direction.normalized().x * walk_speed
-        velocity.z = direction.normalized().z * walk_speed
-    if not is_on_floor():
-        velocity.y -= 9.8 * delta
-    move_and_slide()
+@export var npc_name: String = "Cidadão"
+@export var home_position: Vector3 = Vector3.ZERO
+@export var work_position: Vector3 = Vector3(30, 0, 30)
+@export var walk_speed: float = 2.2
 
-func _build_visual() -> void:
-    var body := MeshInstance3D.new()
-    var capsule := CapsuleMesh.new()
-    capsule.radius = 0.28
-    capsule.height = 1.7
-    body.mesh = capsule
-    body.position.y = 0.9
-    var material := StandardMaterial3D.new()
-    material.albedo_color = Color(0.35, 0.48, 0.65)
-    body.material_override = material
-    add_child(body)
-    var collision := CollisionShape3D.new()
-    var shape := CapsuleShape3D.new()
-    shape.radius = 0.28
-    shape.height = 1.7
-    collision.shape = shape
-    collision.position.y = 0.85
-    add_child(collision)
+var current_state: int = NpcState.SLEEPING
+var target_position: Vector3 = Vector3.ZERO
+
+func _process(delta: float):
+	var world_clock = get_node_or_null("/root/MainWorld/WorldClock")
+	if world_clock:
+		update_routine(world_clock.game_hour)
+
+func update_routine(hour: float):
+	if hour >= 22.0 or hour < 6.0:
+		current_state = NpcState.SLEEPING
+		target_position = home_position
+	elif hour >= 6.0 and hour < 7.5:
+		current_state = NpcState.EATING
+		target_position = home_position
+	elif hour >= 8.0 and hour < 17.0:
+		current_state = NpcState.WORKING
+		target_position = work_position
+	else:
+		current_state = NpcState.WALKING
+
+func _physics_process(delta: float):
+	if current_state == NpcState.WALKING:
+		var dir = (target_position - global_position).normalized()
+		velocity.x = dir.x * walk_speed
+		velocity.z = dir.z * walk_speed
+		move_and_slide()
