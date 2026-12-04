@@ -1,18 +1,12 @@
 extends Node
-enum Career { CIVILIAN, MILITARY }
-var career := Career.CIVILIAN
-var rank := "Civil"
-var experience := 0
-var completed_missions := 0
 
-func enlist() -> void:
-    career = Career.MILITARY
-    rank = "Recruta"
+@export var experience: float = 0.0
+@export var level: int = 1
 
-func add_experience(amount: int) -> void:
-    experience += maxi(0, amount)
-    if career == Career.MILITARY:
-        if experience >= 1000:
-            rank = "Soldado"
-        elif experience >= 300:
-            rank = "Recruta avançado"
+func gain_experience(amount: float):
+	experience += amount
+	
+	if experience >= level * 120.0:
+		level += 1
+		experience = 0
+		print("Subiu de nível na carreira! Nível: ", level)
