@@ -1,25 +1,35 @@
 extends Node
-signal needs_changed
-var hunger := 100.0
-var thirst := 100.0
-var energy := 100.0
-var hygiene := 100.0
-var mood := 100.0
 
-func _process(delta: float) -> void:
-    hunger = maxf(0.0, hunger - 0.12 * delta)
-    thirst = maxf(0.0, thirst - 0.18 * delta)
-    energy = maxf(0.0, energy - 0.04 * delta)
-    hygiene = maxf(0.0, hygiene - 0.025 * delta)
-    if hunger < 20.0 or thirst < 20.0 or energy < 15.0:
-        mood = maxf(0.0, mood - 0.1 * delta)
-    needs_changed.emit()
+@export var hunger: float = 100.0
+@export var thirst: float = 100.0
+@export var sleep: float = 100.0
+@export var hygiene: float = 100.0
+@export var mood: float = 100.0
 
-func eat(amount: float = 25.0) -> void:
-    hunger = minf(100.0, hunger + amount)
+@export var hunger_decay: float = 0.012
+@export var thirst_decay: float = 0.018
+@export var sleep_decay: float = 0.008
+@export var hygiene_decay: float = 0.005
+@export var mood_decay: float = 0.003
 
-func drink(amount: float = 30.0) -> void:
-    thirst = minf(100.0, thirst + amount)
+func _process(delta: float):
+	hunger = max(0, hunger - hunger_decay * delta)
+	thirst = max(0, thirst - thirst_decay * delta)
+	sleep = max(0, sleep - sleep_decay * delta)
+	hygiene = max(0, hygiene - hygiene_decay * delta)
+	mood = max(0, mood - mood_decay * delta)
 
-func sleep(amount: float = 30.0) -> void:
-    energy = minf(100.0, energy + amount)
+func eat(amount: float):
+	hunger = min(100, hunger + amount)
+
+func drink(amount: float):
+	thirst = min(100, thirst + amount)
+
+func sleep_rest(amount: float):
+	sleep = min(100, sleep + amount)
+
+func bathe(amount: float):
+	hygiene = min(100, hygiene + amount)
+
+func cheer(amount: float):
+	mood = min(100, mood + amount)
