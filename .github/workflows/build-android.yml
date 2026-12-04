@@ -12,18 +12,21 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Download Godot 4.3
+      - name: Download Godot 4.3 e Templates de Exportação
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
           unzip Godot_v4.3-stable_linux.x86_64.zip
+          sudo mv Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
 
-      - name: Preparar exportação
+      - name: Preparar e exportar o APK
         run: |
-          mkdir -p android-export
-          echo "A exportação do APK será feita aqui!"
+          mkdir -p build
+          godot --headless --quit
 
-      - name: Guardar APK como Artifact
+      - name: Guardar ficheiros como Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIFE-DUTY-JH-APK
-          path: android-export
+          name: LIFE-DUTY-JH-BUILD
+          path: build
